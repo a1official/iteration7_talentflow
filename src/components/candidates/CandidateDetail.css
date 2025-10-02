@@ -1,0 +1,215 @@
+.candidate-profile-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: 1.5rem; align-items: start; }
+.profile-main-column, .profile-sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+.profile-panel { background: var(--surface, #fff); border-radius: 10px; padding: 16px; box-shadow: 0 6px 18px rgba(15,23,42,0.06); }
+.profile-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; }
+.profile-heading-group { display: flex; flex-direction: column; gap: 0.35rem; }
+.profile-name { margin: 0; }
+.profile-job-link { color: var(--primary, #0d6efd); font-weight: 500; text-decoration: none; }
+.profile-job-link:hover { text-decoration: underline; }
+.stage-dropdown { padding: 6px 10px; border: 1px solid #ddd; border-radius: 6px; }
+.profile-meta-grid {
+  display: flex; /* Changed to flexbox */
+  flex-wrap: wrap; /* Allow items to wrap to the next line */
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.profile-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 180px; /* Ensure a minimum width to prevent overlapping */
+  flex: 1 1 auto; /* Allow items to grow and shrink */
+}
+.profile-meta-label { font-size: 0.8rem; color: #6c757d; text-transform: uppercase; letter-spacing: 0.04em; }
+.profile-meta-value { font-weight: 500; color: #212529; }
+.profile-panel-title { margin: 0 0 0.75rem; font-size: 1.05rem; font-weight: 600; }
+.profile-section-heading { font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem; }
+.skill-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.skill-chip { background: #e9ecef; padding: 4px 8px; border-radius: 999px; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 4px; }
+.skill-remove-button { background: none; border: none; cursor: pointer; font-size: 0.85rem; line-height: 1; padding: 0; }
+.skill-empty-state { font-size: 0.9rem; color: #6c757d; }
+.skill-input-row { margin-top: 10px; display: flex; gap: 8px; }
+.skill-input-field { flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 8px; }
+.profile-notes-panel { display: flex; flex-direction: column; }
+.notes-editor { width: 100%; min-height: 120px; border: 1px solid #ddd; border-radius: 8px; padding: 8px; margin-top: 8px; }
+.notes-actions { margin-top: 8px; display: flex; justify-content: flex-end; }
+.quick-actions-list { display: flex; flex-direction: column; gap: 0.5rem; }
+.quick-actions-list .btn { width: 100%; }
+.assessment-score-row { display: flex; justify-content: space-between; align-items: center; }
+.assessment-progress-bar { width: 100%; margin: 6px 0; }
+.assessment-summary { color: #555; font-size: 0.9rem; }
+.assessment-actions { margin-top: 8px; display: flex; gap: 8px; }
+.assessment-copy-button { background: #f8f9fa; border: 1px solid #ddd; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+.activity-timeline { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.activity-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.activity-list-item {
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 8px;
+}
+
+.activity-list-item:last-child {
+  border-bottom: none;
+}
+
+.activity-item-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: background-color 0.2s ease;
+}
+
+.activity-item-header:hover {
+  background-color: #f8f8f8;
+}
+
+.activity-item-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.activity-item-title {
+  font-size: 0.95rem;
+  color: #212529;
+  flex-grow: 1;
+}
+
+.activity-date {
+  color: #666;
+  font-size: 0.85rem;
+  margin-top: 0; /* Reset margin */
+  flex-shrink: 0;
+}
+
+.activity-expand-toggle {
+  font-size: 0.8rem;
+  color: #666;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.activity-item-details {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background-color: #f0f4f8;
+  border-left: 3px solid var(--primary, #667eea);
+  border-radius: 0 0 5px 5px;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.activity-item-details p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.candidate-profile-loading, .candidate-profile-error, .candidate-profile-empty {
+  padding: 2rem;
+  text-align: center;
+}
+
+.candidate-profile-error {
+  color: red;
+}
+.candidate-profile-error { color: red; }
+
+.candidate-stepper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  width: 100%;
+  position: relative;
+  padding: 0 10px; /* Add some horizontal padding */
+}
+
+.candidate-stepper::before {
+  content: '';
+  position: absolute;
+  top: 18px; /* Align with the center of the circles */
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #e0e0e0;
+  z-index: 0;
+}
+
+.stepper-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+  flex: 1;
+  text-align: center;
+}
+
+.stepper-item.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.stepper-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #e0e0e0;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  margin-bottom: 8px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  border: 2px solid #e0e0e0;
+}
+
+.stepper-item.completed .stepper-circle {
+  background-color: var(--primary, #667eea);
+  border-color: var(--primary, #667eea);
+}
+
+.stepper-item.active .stepper-circle {
+  background-color: var(--accent, #764ba2);
+  border-color: var(--accent, #764ba2);
+  transform: scale(1.1);
+}
+
+.stepper-label {
+  font-size: 0.8rem;
+  color: #666;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.stepper-item.completed .stepper-label,
+.stepper-item.active .stepper-label {
+  color: var(--text-color, #212529);
+}
+
+@media (max-width: 900px) {
+  .candidate-profile-layout { grid-template-columns: 1fr; }
+  .profile-main-column, .profile-sidebar { gap: 1rem; }
+  .candidate-stepper {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .stepper-item {
+    flex: none;
+    width: 80px; /* Adjust width for smaller screens */
+  }
+  .candidate-stepper::before {
+    display: none; /* Hide line on small screens */
+  }
+}
